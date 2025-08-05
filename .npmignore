@@ -1,0 +1,13 @@
+# NPM ignore for package distribution
+src/
+test/
+docs/
+scripts/
+*.config.ts
+*.config.js
+tsconfig*.json
+.eslintrc*
+.gitignore
+.github/
+coverage/
+*.log

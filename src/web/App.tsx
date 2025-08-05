@@ -1,0 +1,93 @@
+import React, { useState, useEffect } from 'react'
+import { Container, Typography, Box } from '@mui/material'
+import type { ProcessedReport } from '../schemas/appinspect.js'
+import Dashboard from './components/Dashboard/Dashboard'
+import Filters from './components/Filters/Filters'
+import Results from './components/Results/Results'
+
+// Mock data for development - in production this would come from the data.js file
+const mockData: ProcessedReport = {
+  app: {
+    name: 'Sample App',
+    version: '1.0.0',
+    author: 'Sample Author',
+    description: 'Sample app description'
+  },
+  summary: {
+    success: 10,
+    failure: 2,
+    warning: 5,
+    not_applicable: 3,
+    manual_check: 1,
+    error: 0
+  },
+  groups: [],
+  checks: [],
+  filters: {
+    resultTypes: ['success', 'failure', 'warning', 'not_applicable', 'manual_check'],
+    tags: ['tag1', 'tag2'],
+    groups: ['group1', 'group2']
+  },
+  metadata: {
+    timestamp: new Date().toISOString()
+  }
+}
+
+interface FilterState {
+  resultTypes: string[]
+  tags: string[]
+  groups: string[]
+}
+
+function App() {
+  const [data, setData] = useState<ProcessedReport | null>(null)
+  const [filters, setFilters] = useState<FilterState>({
+    resultTypes: [],
+    tags: [],
+    groups: []
+  })
+
+  useEffect(() => {
+    // In production, this would load from window.APPINSPECT_DATA
+    // For now, use mock data
+    const appInspectData = (window as any).APPINSPECT_DATA || mockData
+    setData(appInspectData)
+  }, [])
+
+  if (!data) {
+    return (
+      <Container>
+        <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
+          <Typography variant="h4">Loading AppInspect Report...</Typography>
+        </Box>
+      </Container>
+    )
+  }
+
+  return (
+    <Container maxWidth="xl" sx={{ py: 4 }}>
+      <Typography variant="h1" component="h1" gutterBottom>
+        {data.app.name || 'AppInspect Report'}
+      </Typography>
+      
+      <Dashboard data={data} />
+      
+      <Box sx={{ mt: 4 }}>
+        <Filters 
+          data={data} 
+          filters={filters} 
+          onFiltersChange={setFilters} 
+        />
+      </Box>
+      
+      <Box sx={{ mt: 4 }}>
+        <Results 
+          data={data} 
+          filters={filters} 
+        />
+      </Box>
+    </Container>
+  )
+}
+
+export default App

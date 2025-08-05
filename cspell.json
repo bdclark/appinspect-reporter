@@ -1,0 +1,58 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "appinspect",
+    "reporter",
+    "splunk",
+    "cli",
+    "html",
+    "jenkins",
+    "ci-cd",
+    "typescript",
+    "react",
+    "vite",
+    "eslint",
+    "eslintconfig",
+    "tsconfig",
+    "prettier"
+  ],
+  "ignoreWords": [
+    "devdependencies",
+    "peerdependencies",
+    "optionaldependencies",
+    "bundleddependencies"
+  ],
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    "coverage/**",
+    ".git/**",
+    ".vscode/**",
+    ".idea/**",
+    "*.log",
+    "*.lock",
+    "*.min.js",
+    "*.min.css",
+    "*.map",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    ".tmp/**",
+    "test-output/**",
+    "final-test/**"
+  ],
+  "overrides": [],
+  "dictionaries": [
+    "typescript",
+    "node",
+    "npm",
+    "html",
+    "css",
+    "bash",
+    "en_US"
+  ],
+  "allowCompoundWords": true,
+  "caseSensitive": false
+}

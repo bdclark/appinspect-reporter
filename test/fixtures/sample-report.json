@@ -1,0 +1,117 @@
+{
+  "request_id": null,
+  "reports": [
+    {
+      "app_name": "sample_app",
+      "app_version": "1.0.0",
+      "app_author": "Sample Developer",
+      "app_description": "A sample Splunk app for testing AppInspect Reporter",
+      "app_hash": "abcd1234efgh5678",
+      "app_package_id": "sample_app",
+      "metrics": {
+        "start_time": "2025-08-05T10:29:15.123456",
+        "end_time": "2025-08-05T10:30:00.789012",
+        "execution_time": 45.67
+      },
+      "run_parameters": {
+        "included_tags": ["cloud", "packaging"],
+        "excluded_tags": ["deprecated"],
+        "mode": "precert",
+        "appinspect_version": "4.0.0"
+      },
+      "groups": [
+        {
+          "name": "packaging",
+          "description": "App packaging requirements",
+          "checks": [
+            {
+              "name": "check_app_manifest",
+              "description": "Verify app.conf manifest file exists and is valid",
+              "result": "success",
+              "tags": ["packaging", "required"],
+              "messages": []
+            },
+            {
+              "name": "check_app_version",
+              "description": "Validate app version format",
+              "result": "failure",
+              "tags": ["packaging", "version"],
+              "messages": [
+                {
+                  "code": "APP-0001",
+                  "message": "Version format should follow semantic versioning (x.y.z)",
+                  "result": "failure",
+                  "filename": "app.conf",
+                  "line": 12,
+                  "message_filename": "app.conf",
+                  "message_line": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "security",
+          "description": "Security compliance checks",
+          "checks": [
+            {
+              "name": "check_ssl_configuration",
+              "description": "Verify SSL/TLS configuration",
+              "result": "warning",
+              "tags": ["security", "ssl"],
+              "messages": [
+                {
+                  "code": "SEC-0003",
+                  "message": "Consider enabling SSL verification for external connections",
+                  "result": "warning",
+                  "filename": "default/props.conf",
+                  "line": 25,
+                  "message_filename": "default/props.conf",
+                  "message_line": 25
+                }
+              ]
+            },
+            {
+              "name": "check_input_validation",
+              "description": "Validate user input handling",
+              "result": "manual_check",
+              "tags": ["security", "validation"],
+              "messages": [
+                {
+                  "code": "SEC-0010",
+                  "message": "Manual review required for custom input validation logic",
+                  "result": "manual_check",
+                  "message_filename": "None",
+                  "message_line": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "success": 1,
+        "failure": 1,
+        "warning": 1,
+        "not_applicable": 0,
+        "manual_check": 1,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "summary": {
+    "success": 1,
+    "failure": 1,
+    "warning": 1,
+    "not_applicable": 0,
+    "manual_check": 1,
+    "error": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "start_time": "2025-08-05T10:29:15.123456",
+    "end_time": "2025-08-05T10:30:00.789012",
+    "execution_time": 45.67
+  }
+}

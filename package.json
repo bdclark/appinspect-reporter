@@ -1,0 +1,75 @@
+{
+  "name": "appinspect-reporter",
+  "version": "1.0.0",
+  "description": "A JavaScript utility tool that transforms Splunk AppInspect CLI JSON output into interactive, filterable HTML reports",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "appinspect-reporter": "./bin/cli.js"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:cli && npm run build:web",
+    "build:cli": "tsc --project tsconfig.cli.json",
+    "build:web": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ext ts,tsx --fix",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "keywords": [
+    "splunk",
+    "appinspect",
+    "cli",
+    "report",
+    "html",
+    "jenkins",
+    "ci-cd"
+  ],
+  "author": "Ashley Clark",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashleylclark/appinspect-reporter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ashleylclark/appinspect-reporter/issues"
+  },
+  "homepage": "https://github.com/ashleylclark/appinspect-reporter#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "serve": "^14.2.1",
+    "zod": "^3.22.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.0",
+    "@types/react": "^18.2.20",
+    "@types/react-dom": "^18.2.7",
+    "@typescript-eslint/eslint-plugin": "^6.4.0",
+    "@typescript-eslint/parser": "^6.4.0",
+    "@vitejs/plugin-react": "^4.0.4",
+    "eslint": "^8.47.0",
+    "eslint-plugin-react": "^7.33.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "typescript": "^5.1.6",
+    "vite": "^4.4.9",
+    "vitest": "^0.34.1",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/material": "^5.14.5",
+    "@mui/icons-material": "^5.14.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}

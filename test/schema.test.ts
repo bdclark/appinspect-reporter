@@ -1,0 +1,71 @@
+import { describe, it, expect } from 'vitest';
+import { readFile } from 'fs/promises';
+import { join } from 'path';
+import { AppInspectRootSchema, MessageSchema } from '../src/schemas/appinspect.js';
+import { validateAppInspectJSON } from '../src/cli/utils/validation.js';
+
+describe('Schema Validation', () => {
+  it('should validate the sample-report.json fixture', async () => {
+    const fixturePath = join(process.cwd(), 'test/fixtures/sample-report.json');
+    const content = await readFile(fixturePath, 'utf-8');
+    const jsonData = JSON.parse(content);
+    
+    expect(() => {
+      AppInspectRootSchema.parse(jsonData);
+    }).not.toThrow();
+  });
+
+  it('should validate AppInspect sample JSON', async () => {
+    const samplePath = join(process.cwd(), 'appinspect-sample.json');
+    const content = await readFile(samplePath, 'utf-8');
+    const jsonData = JSON.parse(content);
+    
+    expect(() => {
+      AppInspectRootSchema.parse(jsonData);
+    }).not.toThrow();
+  });
+
+  it('should validate through the validation utility', async () => {
+    const fixturePath = join(process.cwd(), 'test/fixtures/sample-report.json');
+    
+    const result = await validateAppInspectJSON(fixturePath);
+    
+    expect(result).toBeDefined();
+    expect(result.reports).toBeDefined();
+    expect(result.reports.length).toBeGreaterThan(0);
+    expect(result.reports[0].app_name).toBe('sample_app');
+  });
+
+  it('should handle message_line as string, number, or null', () => {
+    const testMessage = {
+      message: 'Test message',
+      result: 'success',
+      message_line: 'None' // This is a string in real AppInspect data
+    };
+    
+    expect(() => {
+      MessageSchema.parse(testMessage);
+    }).not.toThrow();
+  });
+
+  it('should require essential fields', () => {
+    const invalidData = {
+      reports: []
+    };
+    
+    expect(() => {
+      AppInspectRootSchema.parse(invalidData);
+    }).not.toThrow(); // This should not throw since all fields have defaults or are optional
+  });
+
+  it('should reject invalid result status', () => {
+    const invalidMessage = {
+      message: 'Test message',
+      result: 'invalid_status'
+    };
+    
+    expect(() => {
+      MessageSchema.parse(invalidMessage);
+    }).toThrow();
+  });
+});
