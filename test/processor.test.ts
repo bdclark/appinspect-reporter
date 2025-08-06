@@ -31,7 +31,6 @@ describe('Data Processing', () => {
                 description: 'Test Check',
                 result: 'success',
                 tags: ['test', 'validation'],
-                groups: ['test_group'],
                 messages: []
               },
               {
@@ -39,7 +38,6 @@ describe('Data Processing', () => {
                 description: 'Failing Check',
                 result: 'failure',
                 tags: ['test'],
-                groups: ['test_group'],
                 messages: [
                   {
                     message: 'Test failure message',
@@ -107,7 +105,6 @@ describe('Data Processing', () => {
 
     expect(result.groups).toHaveLength(1);
     expect(result.groups[0].name).toBe('test_group');
-    expect(result.groups[0].checks).toHaveLength(2);
   });
 
   it('should extract filter options', () => {

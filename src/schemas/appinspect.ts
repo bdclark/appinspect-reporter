@@ -24,19 +24,32 @@ export const CheckSchema = z.object({
   tags: z.array(z.string()).default([]),
   result: ResultStatus,
   messages: z.array(MessageSchema).default([]),
-  groups: z.array(z.string()).default([]),
 });
 
 export type Check = z.infer<typeof CheckSchema>;
+
+// Processed Check schema
+export const ProcessedCheckSchema = CheckSchema.extend({
+  groups: z.array(z.string()).default([]),
+});
+
+export type ProcessedCheck = z.infer<typeof ProcessedCheckSchema>;
 
 // Group schema
 export const GroupSchema = z.object({
   name: z.string(),
   description: z.string().optional(),
-  checks: z.array(CheckSchema).default([]),
+  // checks: z.array(CheckSchema).default([]),
 });
 
 export type Group = z.infer<typeof GroupSchema>;
+
+// Source Group schema (for source data)
+export const SourceGroupSchema = GroupSchema.extend({
+  checks: z.array(CheckSchema).default([]),
+});
+
+export type SourceGroup = z.infer<typeof SourceGroupSchema>;
 
 // App info schema
 export const AppInfoSchema = z.object({
@@ -82,7 +95,7 @@ export const AppInspectReportSchema = z.object({
   app_package_id: z.string().optional(),
   metrics: MetricsSchema.optional(),
   run_parameters: z.record(z.any()).optional(),
-  groups: z.array(GroupSchema).default([]),
+  groups: z.array(SourceGroupSchema).default([]),
   summary: SummarySchema.optional(),
 });
 
@@ -117,7 +130,7 @@ export interface ProcessedReport {
   };
   summary: Summary;
   groups: Group[];
-  checks: Check[];
+  checks: ProcessedCheck[];
   filters: FilterOptions;
   metadata: {
     startTime?: string;

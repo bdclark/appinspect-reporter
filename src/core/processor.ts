@@ -1,4 +1,4 @@
-import type { AppInspectRoot, ProcessedReport, FilterOptions } from '../schemas/appinspect.js';
+import type { AppInspectRoot, ProcessedReport, FilterOptions, Group, Check, ProcessedCheck } from '../schemas/appinspect.js';
 
 export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
   // Get the first report from the reports array
@@ -8,6 +8,9 @@ export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
     throw new Error('No reports found in AppInspect data');
   }
   
+  // Extract groups and checks
+  const [groups, checks] = extractAllChecks(report.groups || []);
+
   // Extract filter options from the data
   const filters = extractFilterOptions(report);
   
@@ -30,8 +33,8 @@ export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
       error: 0,
       skipped: 0
     },
-    groups: report.groups || [],
-    checks: extractAllChecks(report.groups || []),
+    groups: groups || [],
+    checks: checks || [],
     filters,
     metadata: {
       startTime: report.metrics?.start_time || data.metrics?.start_time,
@@ -50,16 +53,36 @@ export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
   return processedReport;
 }
 
-function extractAllChecks(groups: any[]): any[] {
-  const allChecks: any[] = [];
-  
-  groups.forEach(group => {
-    if (group.checks) {
-      allChecks.push(...group.checks);
+
+function extractAllChecks(sourceGroups: any[]): [Group[], ProcessedCheck[]] {
+  const allGroups: Group[] = [];
+  const allChecks: ProcessedCheck[] = [];
+
+  sourceGroups.forEach(group => {
+    // // extract name and description for each group
+    allGroups.push({
+      name: group.name,
+      description: group.description || '',
+    });
+
+    // extract checks from each group and keep their group name
+    if (Array.isArray(group.checks)) {
+      group.checks.forEach((check: Check) => {
+        allChecks.push({
+          ...check,
+          groups: [group.name] // Add group name to each check
+        });
+      });
     }
   });
   
-  return allChecks;
+  // groups.forEach(group => {
+  //   if (group.checks) {
+  //     allChecks.push(...group.checks);
+  //   }
+  // });
+
+  return [ allGroups, allChecks ];
 }
 
 function extractFilterOptions(report: any): FilterOptions {
