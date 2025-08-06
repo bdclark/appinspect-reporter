@@ -4,37 +4,41 @@ import { resolve } from 'path';
 import { createServer } from 'http';
 import { readFile } from 'fs/promises';
 import { join, extname } from 'path';
-import { validateAppInspectJSON } from '../utils/validation.js';
-import { generateTempReport } from '../../core/generator.js';
 
 export const serveCommand = new Command('serve')
-  .description('Serve an interactive HTML report locally')
-  .argument('<json-file>', 'Path to the AppInspect JSON file')
+  .description('Serve a generated HTML report locally')
+  .argument('<report-dir>', 'Path to the generated report directory')
   .option('-p, --port <number>', 'Port to serve on', '3000')
   .option('-h, --host <string>', 'Host to serve on', 'localhost')
   .option('--open', 'Automatically open browser')
-  .action(async (jsonFile: string, options: { port: string; host: string; open?: boolean }) => {
+  .action(async (reportDir: string, options: { port: string; host: string; open?: boolean }) => {
     try {
-      // Validate input file exists
-      const inputPath = resolve(jsonFile);
-      if (!existsSync(inputPath)) {
-        console.error(`Error: Input file not found: ${inputPath}`);
+      // Validate report directory exists
+      const reportPath = resolve(reportDir);
+      if (!existsSync(reportPath)) {
+        console.error(`Error: Report directory not found: ${reportPath}`);
+        console.log('\n💡 Tip: Run "appinspect-reporter generate <json-file>" first to create a report.');
         process.exit(1);
       }
 
-      // Validate JSON format
-      const data = await validateAppInspectJSON(inputPath);
-      
-      // Generate temporary report
-      const tempDir = await generateTempReport(data);
+      // Check if index.html exists
+      const indexPath = join(reportPath, 'index.html');
+      if (!existsSync(indexPath)) {
+        console.error(`Error: No index.html found in: ${reportPath}`);
+        console.log('\n💡 Tip: Make sure this is a generated report directory.');
+        process.exit(1);
+      }
       
       // Start simple HTTP server
       const port = parseInt(options.port, 10);
       
+      // Track connections for clean shutdown
+      const connections = new Set<any>();
+      
       const server = createServer(async (req, res) => {
         try {
           let filePath = req.url === '/' ? '/index.html' : req.url;
-          const fullPath = join(tempDir, filePath!);
+          const fullPath = join(reportPath, filePath!);
           
           // Simple MIME type detection
           const ext = extname(fullPath);
@@ -50,16 +54,33 @@ export const serveCommand = new Command('serve')
           
           if (existsSync(fullPath)) {
             const content = await readFile(fullPath);
-            res.writeHead(200, { 'Content-Type': contentType });
+            res.writeHead(200, { 
+              'Content-Type': contentType,
+              'Connection': 'close' // Tell browser to close connection
+            });
             res.end(content);
           } else {
-            res.writeHead(404, { 'Content-Type': 'text/plain' });
+            res.writeHead(404, { 
+              'Content-Type': 'text/plain',
+              'Connection': 'close'
+            });
             res.end('File not found');
           }
         } catch (error) {
-          res.writeHead(500, { 'Content-Type': 'text/plain' });
+          res.writeHead(500, { 
+            'Content-Type': 'text/plain',
+            'Connection': 'close'
+          });
           res.end('Internal server error');
         }
+      });
+
+      // Track all connections
+      server.on('connection', (socket) => {
+        connections.add(socket);
+        socket.on('close', () => {
+          connections.delete(socket);
+        });
       });
       
       server.listen(port, options.host, () => {
@@ -81,12 +102,25 @@ export const serveCommand = new Command('serve')
         }
       });
 
-      // Handle graceful shutdown
+      // Handle graceful shutdown with timeout
       process.on('SIGINT', () => {
         console.log('\n🛑 Shutting down server...');
+        
+        // Destroy all active connections immediately
+        for (const socket of connections) {
+          socket.destroy();
+        }
+        
         server.close(() => {
+          console.log('✅ Server stopped');
           process.exit(0);
         });
+        
+        // Fallback timeout in case server.close() hangs
+        setTimeout(() => {
+          console.log('⚠️  Force stopping server...');
+          process.exit(0);
+        }, 1000);
       });
 
     } catch (error) {

@@ -27,7 +27,13 @@ export const generateCommand = new Command('generate')
       
       console.log(`✅ Report generated successfully at: ${outputPath}`);
       console.log(`📖 Open ${outputPath}/index.html to view the report`);
+      console.log(`🚀 To serve it locally, run: appinspect-reporter serve "${outputPath}"`);
     } catch (error) {
+      if (error instanceof Error && error.message.includes('Built web assets not found')) {
+        console.error('❌ Build required: Please run "npm run build:web" first to build the React app.');
+        console.log('\n💡 The generate command needs the built React app to create rich reports.');
+        process.exit(1);
+      }
       console.error('❌ Failed to generate report:', error instanceof Error ? error.message : error);
       process.exit(1);
     }
