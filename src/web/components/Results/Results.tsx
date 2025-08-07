@@ -11,7 +11,7 @@ import {
   Alert
 } from '@mui/material'
 import { ExpandMore } from '@mui/icons-material'
-import type { ProcessedReport, Check } from '../../../schemas/appinspect.js'
+import type { ProcessedReport } from '../../../schemas/appinspect.js'
 
 interface FilterState {
   resultTypes: string[]

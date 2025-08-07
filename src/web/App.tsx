@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Container, Typography, Box } from '@mui/material'
 import type { ProcessedReport } from '../schemas/appinspect.js'
 import Dashboard from './components/Dashboard/Dashboard'
@@ -19,17 +19,91 @@ const mockData: ProcessedReport = {
     warning: 5,
     not_applicable: 3,
     manual_check: 1,
-    error: 0
+    error: 0,
+    skipped: 0
   },
-  groups: [],
-  checks: [],
+  groups: [
+    {
+      name: "packaging",
+      description: "Checks related to packaging and distribution",
+    },
+    {
+      name: "security",
+      description: "Security-related checks",
+    },
+    {
+      name: "performance",
+      description: "Performance and optimization checks",
+    }
+  ],
+  checks: [
+    {
+      name: "Check 1",
+      description: "Description for check 1",
+      result: "success",
+      tags: ["tag1", "tag2"],
+      groups: ["packaging"],
+      messages: []
+    },
+    {
+      name: "Check 2",
+      description: "Description for check 2",
+      result: "failure",
+      tags: ["tag3"],
+      groups: ["security"],
+      messages: []
+    },
+    {
+      name: "Check 3",
+      description: "Description for check 3",
+      result: "warning",
+      tags: ["tag1", "tag4"],
+      groups: ["performance"],
+      messages: []
+    },
+    {
+      name: "Check 4",
+      description: "Description for check 4",
+      result: "not_applicable",
+      tags: ["tag2"],
+      groups: ["packaging"],
+      messages: [
+        {
+          code: "reporter.not_applicable(reporter_output)",
+          message: "No ../.dependencies folder found. Please check that the Splunk App package contains only valid dependencies.",
+          result: "not_applicable",
+          filename: "check_packaging_standards.py",
+          line: 302,
+          message_filename: "None",
+          message_line: null
+        }
+      ]
+    },
+    {
+      name: "Check 5",
+      description: "Description for check 5",
+      result: "manual_check",
+      tags: ["tag3", "tag4"],
+      groups: ["security"],
+      messages: []
+    }
+  ],
   filters: {
     resultTypes: ['success', 'failure', 'warning', 'not_applicable', 'manual_check'],
-    tags: ['tag1', 'tag2'],
-    groups: ['group1', 'group2']
+    tags: ['tag1', 'tag2', 'tag3', 'tag4'],
+    groups: ['packaging', 'security', 'performance']
   },
   metadata: {
-    timestamp: new Date().toISOString()
+    startTime: "2025-08-04T15:05:42.048337",
+    endTime: "2025-08-04T15:07:22.048337",
+    executionTime: 99.60743,
+    runParameters: {
+      includedTags: [],
+      excludedTags: [],
+      checks: [],
+      appinspect_version: "4.0.0",
+    },
+    requestId: null
   }
 }
 
