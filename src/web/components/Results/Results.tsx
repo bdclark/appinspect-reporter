@@ -102,19 +102,50 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                 expandIcon={<ExpandMore />}
                 aria-controls={`${check.name}-content`}
                 id={`${check.name}-header`}
+                sx={{ 
+                  '& .MuiAccordionSummary-content': { 
+                    overflow: 'hidden',
+                    minWidth: 0 
+                  } 
+                }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, width: '100%' }}>
+                <Box sx={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: 2, 
+                  width: '100%',
+                  minWidth: 0,
+                  overflow: 'hidden'
+                }}>
                   <Chip 
                     label={check.result.replace('_', ' ').toUpperCase()} 
                     color={getResultColor(check.result) as any}
                     size="small"
+                    sx={{ flexShrink: 0 }}
                   />
-                  <Typography variant="h6" sx={{ flexGrow: 1 }}>
+                  <Typography 
+                    variant="h6" 
+                    sx={{ 
+                      flexGrow: 1, 
+                      minWidth: 0,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      marginRight: 1 // Add some space before tags
+                    }}
+                    title={check.name} // Show full name on hover
+                  >
                     {check.name}
                   </Typography>
                   {check.tags.length > 0 && (
-                    <Box sx={{ display: 'flex', gap: 0.5 }}>
-                      {check.tags.slice(0, 3).map(tag => (
+                    <Box sx={{ 
+                      display: 'flex', 
+                      gap: 0.5, 
+                      flexShrink: 0,
+                      minWidth: 'fit-content', // Allow tags to take minimum needed space
+                      alignItems: 'center'
+                    }}>
+                      {check.tags.slice(0, 2).map(tag => ( // Show only 2 tags instead of 3
                         <Chip 
                           key={tag} 
                           label={tag} 
@@ -122,9 +153,9 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                           variant="outlined"
                         />
                       ))}
-                      {check.tags.length > 3 && (
+                      {check.tags.length > 2 && ( // Update counter
                         <Chip 
-                          label={`+${check.tags.length - 3}`} 
+                          label={`+${check.tags.length - 2}`} 
                           size="small" 
                           variant="outlined"
                         />
