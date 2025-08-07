@@ -31,6 +31,9 @@ export async function generateReport(
     await updateHTMLTitle(outputPath, customTitle);
   }
   
+  // Always inject the data script
+  await injectDataScript(outputPath);
+  
   // Generate README
   const readmeContent = generateReadme(processedData);
   await writeFile(join(outputPath, 'README.md'), readmeContent);
@@ -94,6 +97,29 @@ async function updateHTMLTitle(outputPath: string, customTitle: string): Promise
     await writeFile(htmlPath, htmlContent);
   } catch (error) {
     console.warn(`Warning: Could not update HTML title: ${error}`);
+  }
+}
+
+async function injectDataScript(outputPath: string): Promise<void> {
+  const htmlPath = join(outputPath, 'index.html');
+  if (!existsSync(htmlPath)) {
+    return; // Skip if no HTML file exists
+  }
+  
+  try {
+    const { readFile } = await import('fs/promises');
+    let htmlContent = await readFile(htmlPath, 'utf-8');
+    
+    // Inject the data script before the closing body tag
+    const dataScriptTag = '    <script src="/assets/data.js"></script>';
+    htmlContent = htmlContent.replace(
+      /<\/body>/i,
+      `${dataScriptTag}\n  </body>`
+    );
+    
+    await writeFile(htmlPath, htmlContent);
+  } catch (error) {
+    console.warn(`Warning: Could not inject data script: ${error}`);
   }
 }
 
