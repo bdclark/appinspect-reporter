@@ -78,8 +78,8 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
   const hasActiveFilters = filters.resultTypes.length > 0 || filters.tags.length > 0 || filters.groups.length > 0
 
   return (
-    <Card>
-      <CardContent>
+    <Card sx={{ paddingBottom: 2 }}>
+      <CardContent sx={{ paddingBottom: 0 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           {hasActiveFilters && (
             <Chip 
@@ -142,7 +142,7 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
 
       {/* Groups Filter */}
       </CardContent>
-      <CardActions>
+      <CardActions sx={{ padding: '0 8px 0' }}>
         <Button
           fullWidth
           onClick={handleExpandClick}
