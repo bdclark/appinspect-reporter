@@ -19,7 +19,7 @@ const mockData: ProcessedReport = {
     warning: 5,
     not_applicable: 3,
     manual_check: 1,
-    error: 0,
+    error: 1,
     skipped: 0
   },
   groups: [
@@ -86,10 +86,18 @@ const mockData: ProcessedReport = {
       tags: ["tag3", "tag4"],
       groups: ["security"],
       messages: []
-    }
+    },
+    {
+      name: "Check 6",
+      description: "Description for check 6",
+      result: "error",
+      tags: ["tag1"],
+      groups: ["performance"],
+      messages: []
+    },
   ],
   filters: {
-    resultTypes: ['success', 'failure', 'warning', 'not_applicable', 'manual_check'],
+    resultTypes: ['success', 'failure', 'warning', 'not_applicable', 'manual_check', 'error'],
     tags: ['tag1', 'tag2', 'tag3', 'tag4'],
     groups: ['packaging', 'security', 'performance']
   },

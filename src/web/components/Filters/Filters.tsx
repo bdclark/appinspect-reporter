@@ -15,6 +15,17 @@ interface FiltersProps {
 }
 
 const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => {
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'success': return 'success'
+      case 'failure': return 'error'
+      case 'warning': return 'warning'
+      case 'manual_check': return 'info'
+      case 'error': return 'secondary'
+      default: return 'default'
+    }
+  }
+
   const handleResultTypeChange = (resultType: string) => {
     const newResultTypes = filters.resultTypes.includes(resultType)
       ? filters.resultTypes.filter(type => type !== resultType)
@@ -49,9 +60,6 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
     <Card>
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Typography variant="h5" component="h2">
-            Filters
-          </Typography>
           {hasActiveFilters && (
             <Chip 
               label="Clear All" 
@@ -69,17 +77,23 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
             Result Types
           </Typography>
           <FormGroup row>
-            {data.filters.resultTypes.map(resultType => (
+            {Object.entries(data.summary).map(([resultType, count]) => (
+              <>
               <FormControlLabel
                 key={resultType}
                 control={
                   <Checkbox
                     checked={filters.resultTypes.includes(resultType)}
                     onChange={() => handleResultTypeChange(resultType)}
+                    color={getStatusColor(resultType) as any}
+                    disabled={count === 0}
                   />
                 }
-                label={resultType.replace('_', ' ').toUpperCase()}
+                label={<Typography variant="body1" sx={{ ml: 1 }}>
+                  {resultType.replace('_', ' ').toUpperCase()} ({count})
+                </Typography>}
               />
+              </>
             ))}
           </FormGroup>
         </Box>

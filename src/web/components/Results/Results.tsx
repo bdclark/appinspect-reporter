@@ -64,6 +64,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
       case 'warning': return 'warning'
       case 'manual_check': return 'info'
       case 'not_applicable': return 'default'
+      case 'error': return 'secondary'
       default: return 'default'
     }
   }
