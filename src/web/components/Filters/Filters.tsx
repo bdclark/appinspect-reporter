@@ -1,6 +1,10 @@
 import React from 'react'
-import { Card, CardContent, Typography, FormGroup, FormControlLabel, Checkbox, Box, Chip } from '@mui/material'
+import { Card, CardContent, Typography, FormGroup, FormControlLabel, Checkbox, Box, Chip, Accordion, AccordionSummary, AccordionDetails, Button } from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import CardActions from '@mui/material/CardActions';
+import Collapse from '@mui/material/Collapse';
 import type { ProcessedReport } from '../../../schemas/appinspect.js'
+
 
 interface FilterState {
   resultTypes: string[]
@@ -14,16 +18,25 @@ interface FiltersProps {
   onFiltersChange: (filters: FilterState) => void
 }
 
+
+
 const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => {
+  const [expanded, setExpanded] = React.useState(false);
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'success': return 'success'
       case 'failure': return 'error'
       case 'warning': return 'warning'
+      case 'not_applicable': return 'default'
       case 'manual_check': return 'info'
-      case 'error': return 'secondary'
+      case 'error': return 'error'
       default: return 'default'
     }
+  }
+
+  const handleExpandClick = () => {
+    setExpanded(!expanded);
   }
 
   const handleResultTypeChange = (resultType: string) => {
@@ -119,12 +132,33 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
           </Box>
         )}
 
-        {/* Groups Filter */}
-        {data.filters.groups.length > 0 && (
-          <Box>
-            <Typography variant="h6" gutterBottom>
-              Groups
-            </Typography>
+      {/* Groups Filter */}
+      </CardContent>
+      <CardActions>
+        <Button
+          fullWidth
+          onClick={handleExpandClick}
+          aria-expanded={expanded}
+          aria-label="show groups"
+          sx={{ 
+            justifyContent: 'space-between',
+            textTransform: 'none',
+            color: 'text.primary'
+          }}
+        >
+          <Typography variant="h6" gutterBottom>
+            Groups
+          </Typography>
+          <ExpandMoreIcon 
+            sx={{ 
+              transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.2s'
+            }} 
+          />
+        </Button>
+      </CardActions>
+      <Collapse in={expanded} timeout="auto" unmountOnExit>
+        <CardContent>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
               {data.filters.groups.map(group => (
                 <Chip
@@ -137,9 +171,8 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
                 />
               ))}
             </Box>
-          </Box>
-        )}
-      </CardContent>
+        </CardContent>
+      </Collapse>
     </Card>
   )
 }
