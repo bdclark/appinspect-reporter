@@ -139,11 +139,7 @@ function App() {
   }
 
   return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
-      <Typography variant="h1" component="h1" gutterBottom>
-        {data.app.name || 'AppInspect Report'}
-      </Typography>
-      
+    <Container maxWidth="xl" sx={{ py: 4 }}>      
       <Dashboard data={data} />
       
       <Box sx={{ mt: 4 }}>

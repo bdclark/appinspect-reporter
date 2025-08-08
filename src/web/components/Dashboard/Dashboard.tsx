@@ -30,43 +30,62 @@ const Dashboard: React.FC<DashboardProps> = ({ data }) => {
     }
   }
 
-  const totalChecks = Object.values(summary).reduce((sum, count) => sum + count, 0)
+  // const totalChecks = Object.values(summary).reduce((sum, count) => sum + count, 0)
 
   return (
     <Box>
       {/* App Information */}
+      
       <Card sx={{ mb: 3 }}>
         <CardContent>
-          <Typography variant="h5" component="h2" gutterBottom>
-            Application Information
-          </Typography>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid item xs={12} sm={6}>
               <Typography variant="body2" color="text.secondary">Name</Typography>
               <Typography variant="body1">{app.name || 'Unknown'}</Typography>
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
               <Typography variant="body2" color="text.secondary">Version</Typography>
               <Typography variant="body1">{app.version || 'Unknown'}</Typography>
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
               <Typography variant="body2" color="text.secondary">Author</Typography>
               <Typography variant="body1">{app.author || 'Unknown'}</Typography>
             </Grid>
-            <Grid item xs={12} sm={6} md={3}>
-              <Typography variant="body2" color="text.secondary">Total Checks</Typography>
-              <Typography variant="h6">{totalChecks}</Typography>
+      {/* Metadata */}
+            <Grid item xs={12} sm={6}>
+              {metadata && (
+                <Box>
+                  <Typography variant="body1" color="text.secondary" gutterBottom>
+                    Report Metadata
+                  </Typography>
+                  <Grid container spacing={2}>
+                    {metadata.runParameters && (
+                      <Grid item xs={12} sm={6}>
+                        <Typography variant="body2" color="text.secondary">Run Parameters</Typography>
+                        <Typography variant="body2">
+                          {Object.entries(metadata.runParameters).map(([key, value]) => (
+                            <span key={key}>
+                              {key}: {Array.isArray(value) ? value.join(', ') : value}<br />
+                            </span>
+                          ))}
+                        </Typography>
+                      </Grid>
+                    )}
+                    {metadata.executionTime && (
+                      <Grid item xs={12} sm={6}>
+                        <Typography variant="body2" color="text.secondary">Execution Time</Typography>
+                        <Typography variant="body2">{metadata.executionTime}s</Typography>
+                      </Grid>
+                    )}
+                    {metadata.requestId && (
+                      <Grid item xs={12} sm={6}>
+                        <Typography variant="body2" color="text.secondary">Request ID</Typography>
+                        <Typography variant="body2">{metadata.requestId}</Typography>
+                      </Grid>
+                    )}
+                  </Grid>
+                </Box>
+              )}
             </Grid>
           </Grid>
-          {app.description && (
-            <Box sx={{ mt: 2 }}>
-              <Typography variant="body2" color="text.secondary">Description</Typography>
-              <Typography variant="body1">{app.description}</Typography>
-            </Box>
-          )}
         </CardContent>
       </Card>
-
       {/* Summary Statistics */}
       <Card>
         <CardContent>
@@ -101,40 +120,7 @@ const Dashboard: React.FC<DashboardProps> = ({ data }) => {
             ))}
           </Grid>
 
-          {/* Metadata */}
-          {metadata && (
-            <Box sx={{ mt: 3, pt: 2, borderTop: 1, borderColor: 'divider' }}>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
-                Report Metadata
-              </Typography>
-              <Grid container spacing={2}>
-                {metadata.runParameters && (
-                  <Grid item xs={12} sm={6}>
-                    <Typography variant="body2" color="text.secondary">Run Parameters</Typography>
-                    <Typography variant="body2">
-                      {Object.entries(metadata.runParameters).map(([key, value]) => (
-                        <span key={key}>
-                          {key}: {Array.isArray(value) ? value.join(', ') : value}<br />
-                        </span>
-                      ))}
-                    </Typography>
-                  </Grid>
-                )}
-                {metadata.executionTime && (
-                  <Grid item xs={12} sm={6}>
-                    <Typography variant="body2" color="text.secondary">Execution Time</Typography>
-                    <Typography variant="body2">{metadata.executionTime}s</Typography>
-                  </Grid>
-                )}
-                {metadata.requestId && (
-                  <Grid item xs={12} sm={6}>
-                    <Typography variant="body2" color="text.secondary">Request ID</Typography>
-                    <Typography variant="body2">{metadata.requestId}</Typography>
-                  </Grid>
-                )}
-              </Grid>
-            </Box>
-          )}
+          
         </CardContent>
       </Card>
     </Box>
