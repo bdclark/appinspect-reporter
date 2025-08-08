@@ -206,19 +206,11 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                       {check.messages.map((message, msgIndex) => (
                         <Alert 
                           key={msgIndex} 
-                          severity={getResultColor(message.result) as any}
+                          severity={message.result === 'not_applicable' ? 'info' : getResultColor(message.result) as any}
                           sx={{ mb: 1 }}
                         >
-                          {message.code && (
-                            <strong>[{message.code}] </strong>
-                          )}
-                          {message.message}
-                          {message.filename && (
-                            <Typography variant="caption" display="block" sx={{ mt: 1 }}>
-                              File: {message.filename}
-                              {message.line && ` (line ${message.line})`}
-                            </Typography>
-                          )}
+                          {message.result.toUpperCase()}: {message.message}
+                        
                         </Alert>
                       ))}
                     </Box>
