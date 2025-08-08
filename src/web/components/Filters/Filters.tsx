@@ -1,8 +1,16 @@
 import React from 'react'
-import { Card, CardContent, Typography, FormGroup, FormControlLabel, Checkbox, Box, Chip, Accordion, AccordionSummary, AccordionDetails, Button } from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import Checkbox from '@mui/material/Checkbox';
+import Chip from '@mui/material/Chip';
 import Collapse from '@mui/material/Collapse';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormGroup from '@mui/material/FormGroup';
+import Typography from '@mui/material/Typography';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import type { ProcessedReport } from '../../../schemas/appinspect.js'
 
 

@@ -1,5 +1,9 @@
 import React from 'react'
-import { Grid, Card, CardContent, Typography, Box, Chip } from '@mui/material'
+import Box from '@mui/material/Box'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Grid from '@mui/material/Grid'
+import Typography from '@mui/material/Typography'
 import type { ProcessedReport } from '../../../schemas/appinspect.js'
 
 interface DashboardProps {

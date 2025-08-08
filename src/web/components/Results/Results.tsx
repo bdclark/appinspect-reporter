@@ -1,16 +1,14 @@
 import React, { useState, useMemo } from 'react'
-import { 
-  Card, 
-  CardContent, 
-  Typography, 
-  Box, 
-  Accordion, 
-  AccordionSummary, 
-  AccordionDetails,
-  Chip,
-  Alert
-} from '@mui/material'
-import { ExpandMore } from '@mui/icons-material'
+import Accordion from '@mui/material/Accordion'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import AccordionSummary from '@mui/material/AccordionSummary'
+import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Chip from '@mui/material/Chip'
+import Typography from '@mui/material/Typography'
+import ExpandMore from '@mui/icons-material/ExpandMore'
 import type { ProcessedReport } from '../../../schemas/appinspect.js'
 
 interface FilterState {
@@ -64,7 +62,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
       case 'warning': return 'warning'
       case 'manual_check': return 'info'
       case 'not_applicable': return 'default'
-      case 'error': return 'secondary'
+      case 'error': return 'error'
       default: return 'default'
     }
   }
