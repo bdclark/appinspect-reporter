@@ -62,13 +62,13 @@ appinspect-reporter serve report.json --port 8080 --open
 
 ### Summary Dashboard
 
-- Total checks count and breakdown by result type
 - App information (name, version, author, description)
 - Execution time and metadata
+- Total checks count and breakdown by result type
 
 ### Filtering System
 
-- **Result Types**: Success, Failure, Warning, Not Applicable, Manual Review
+- **Result Types**: Success, Failure, Warning, Not Applicable, Manual Review, Error
 - **Tags**: Dynamic list extracted from checks
 - **Groups**: Dynamic list of group names
 - **Combination Logic**: AND between filter types, OR within each type
@@ -145,30 +145,17 @@ npm run dev
 
 ### Project Structure
 
+```text
 src/
 ├── cli/           # CLI commands and utilities
 ├── core/          # Core business logic (parsing, processing)
-├── web/           # React frontend components
 ├── schemas/       # TypeScript schemas and validation
-└── templates/     # HTML templates
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+└── web/           # React frontend components
+```
 
 ## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
-
-## Support
-
-- 📖 [Documentation](https://github.com/ashleylclark/appinspect-reporter/docs)
-- 🐛 [Report Issues](https://github.com/ashleylclark/appinspect-reporter/issues)
-- 💬 [Discussions](https://github.com/ashleylclark/appinspect-reporter/discussions)
 
 ## Changelog
 

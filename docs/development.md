@@ -2,6 +2,7 @@
 
 ## Project Structure
 
+```text
 src/
 ├── cli/                   # Command-line interface
 │   ├── commands/          # CLI command implementations
@@ -19,6 +20,7 @@ src/
     │   └── Results/       # Results display component
     ├── App.tsx            # Main React application
     └── main.tsx           # React entry point
+```
 
 ## Build Process
 

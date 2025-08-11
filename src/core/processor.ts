@@ -75,12 +75,6 @@ function extractAllChecks(sourceGroups: any[]): [Group[], ProcessedCheck[]] {
       });
     }
   });
-  
-  // groups.forEach(group => {
-  //   if (group.checks) {
-  //     allChecks.push(...group.checks);
-  //   }
-  // });
 
   return [ allGroups, allChecks ];
 }
