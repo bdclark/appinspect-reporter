@@ -19,20 +19,8 @@ export async function generateReport(
   // Create output directory
   await mkdir(outputPath, { recursive: true });
   
-  // Copy built React app assets
-  await copyBuiltAssets(outputPath);
-  
-  // Generate data file with processed data
-  const dataContent = generateDataFile(processedData);
-  await writeFile(join(outputPath, 'assets', 'data.js'), dataContent);
-  
-  // Update the HTML title if custom title provided
-  if (customTitle) {
-    await updateHTMLTitle(outputPath, customTitle);
-  }
-  
-  // Always inject the data script
-  await injectDataScript(outputPath);
+  // Generate self-contained HTML file with embedded scripts and data
+  await generateSelfContainedHTML(processedData, outputPath, customTitle);
   
   // Generate README
   const readmeContent = generateReadme(processedData);
@@ -49,8 +37,12 @@ function generateDataFile(data: ProcessedReport): string {
   return `window.APPINSPECT_DATA = ${JSON.stringify(data, null, 2)};`;
 }
 
-async function copyBuiltAssets(outputPath: string): Promise<void> {
-  // Find the project root from the current location
+async function generateSelfContainedHTML(
+  data: ProcessedReport, 
+  outputPath: string, 
+  customTitle?: string
+): Promise<void> {
+  // Find the project root and built assets
   const projectRoot = process.cwd();
   const buildDir = join(projectRoot, 'dist/web');
   
@@ -60,67 +52,36 @@ async function copyBuiltAssets(outputPath: string): Promise<void> {
     );
   }
   
-  // Copy the entire built web directory
-  const { spawn } = await import('child_process');
+  // Read the built HTML file (already self-contained thanks to vite-plugin-singlefile)
+  const htmlPath = join(buildDir, 'index.html');
+  const { readFile } = await import('fs/promises');
+  let htmlContent = await readFile(htmlPath, 'utf-8');
   
-  try {
-    // Use cp command to copy all files recursively
-    await new Promise<void>((resolve, reject) => {
-      const cp = spawn('cp', ['-r', `${buildDir}/.`, outputPath], { stdio: 'inherit' });
-      cp.on('close', (code) => {
-        if (code === 0) resolve();
-        else reject(new Error(`Copy failed with code ${code}`));
-      });
-      cp.on('error', reject);
-    });
-  } catch (error) {
-    throw new Error(`Failed to copy built assets: ${error}`);
-  }
-}
-
-async function updateHTMLTitle(outputPath: string, customTitle: string): Promise<void> {
-  const htmlPath = join(outputPath, 'index.html');
-  if (!existsSync(htmlPath)) {
-    return; // Skip if no HTML file exists
-  }
+  // Embed the AppInspect data
+  htmlContent = embedAppInspectData(htmlContent, data);
   
-  try {
-    const { readFile } = await import('fs/promises');
-    let htmlContent = await readFile(htmlPath, 'utf-8');
-    
-    // Replace the title tag content
+  // Update title if provided
+  if (customTitle) {
     htmlContent = htmlContent.replace(
       /<title>.*?<\/title>/i,
       `<title>${customTitle}</title>`
     );
-    
-    await writeFile(htmlPath, htmlContent);
-  } catch (error) {
-    console.warn(`Warning: Could not update HTML title: ${error}`);
-  }
-}
-
-async function injectDataScript(outputPath: string): Promise<void> {
-  const htmlPath = join(outputPath, 'index.html');
-  if (!existsSync(htmlPath)) {
-    return; // Skip if no HTML file exists
   }
   
-  try {
-    const { readFile } = await import('fs/promises');
-    let htmlContent = await readFile(htmlPath, 'utf-8');
-    
-    // Inject the data script before the closing body tag
-    const dataScriptTag = '    <script src="/assets/data.js"></script>';
-    htmlContent = htmlContent.replace(
-      /<\/body>/i,
-      `${dataScriptTag}\n  </body>`
-    );
-    
-    await writeFile(htmlPath, htmlContent);
-  } catch (error) {
-    console.warn(`Warning: Could not inject data script: ${error}`);
-  }
+  // Write the final self-contained HTML file
+  await writeFile(join(outputPath, 'index.html'), htmlContent);
+}
+
+function embedAppInspectData(htmlContent: string, data: ProcessedReport): string {
+  const dataScript = `<script>
+${generateDataFile(data)}
+</script>`;
+  
+  // Insert the data script before the closing head tag
+  return htmlContent.replace(
+    /<\/head>/i,
+    `${dataScript}\n  </head>`
+  );
 }
 
 function generateReadme(data: ProcessedReport): string {
@@ -143,14 +104,11 @@ function generateReadme(data: ProcessedReport): string {
 
 ## Usage
 
-Open \`index.html\` in a web browser to view the interactive report.
+Open \`index.html\` in a web browser to view the interactive report. The file is self-contained and includes all necessary scripts and data embedded within it, generated using vite-plugin-singlefile.
 
 ## Files
 
-- \`index.html\` - Main report interface
-- \`assets/styles.css\` - Styling
-- \`assets/script.js\` - Interactive functionality  
-- \`assets/data.js\` - Report data
+- \`index.html\` - Self-contained interactive report (includes all scripts, CSS, and data)
 - \`README.md\` - This file
 
 ---

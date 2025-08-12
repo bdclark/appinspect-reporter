@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -9,7 +10,7 @@ const __dirname = dirname(__filename)
 // https://vitejs.dev/config/
 export default defineConfig({
   root: resolve(__dirname, 'src/web'),
-  plugins: [react()],
+  plugins: [react(), viteSingleFile()],
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
@@ -17,11 +18,8 @@ export default defineConfig({
   },
   build: {
     outDir: resolve(__dirname, 'dist/web'),
-    // rollupOptions: {
-    //   input: {
-    //     main: resolve(__dirname, 'src/web/index.html'),
-    //   },
-    // },
+    // vite-plugin-singlefile will handle inlining, so we can simplify the config
+    sourcemap: false
   },
   server: {
     port: 3000,
