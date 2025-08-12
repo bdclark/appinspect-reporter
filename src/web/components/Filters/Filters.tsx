@@ -99,7 +99,6 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
           </Typography>
           <FormGroup row>
             {Object.entries(data.summary).map(([resultType, count]) => (
-              <>
               <FormControlLabel
                 key={resultType}
                 control={
@@ -114,7 +113,6 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
                   {resultType.replace('_', ' ').toUpperCase()} ({count})
                 </Typography>}
               />
-              </>
             ))}
           </FormGroup>
         </Box>
