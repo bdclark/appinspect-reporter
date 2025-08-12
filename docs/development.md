@@ -59,10 +59,10 @@ The project uses a dual build system:
 
    ```bash
    # Generate report
-   node dist/cli/cli/index.js generate test/fixtures/sample-report.json
+   node bin/cli.js generate test/fixtures/sample-report.json
    
    # Serve report locally
-   node dist/cli/cli/index.js serve test/fixtures/sample-report.json
+   node bin/cli.js serve test/fixtures/sample-report.json
    ```
 
 4. Develop React frontend:
