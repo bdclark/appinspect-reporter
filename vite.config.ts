@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import { resolve, dirname } from 'path'
@@ -11,6 +11,9 @@ const __dirname = dirname(__filename)
 export default defineConfig({
   root: resolve(__dirname, 'src/web'),
   plugins: [react(), viteSingleFile()],
+  test: {
+    root: resolve(__dirname),
+  },
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
