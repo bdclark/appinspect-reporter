@@ -85,7 +85,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
   return (
     <Card>
       <CardContent>
-        <Typography variant="h5" component="h2" gutterBottom>
+        <Typography variant="h6" component="h2" gutterBottom>
           Results ({filteredChecks.length} of {data.checks.length} checks)
         </Typography>
         
@@ -123,7 +123,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                     sx={{ flexShrink: 0 }}
                   />
                   <Typography 
-                    variant="h6" 
+                    variant="body1" 
                     sx={{ 
                       flexGrow: 1, 
                       minWidth: 0,
