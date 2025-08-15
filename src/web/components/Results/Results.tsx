@@ -95,6 +95,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
               key={`${check.name}-${index}`}
               expanded={expandedCheck === check.name}
               onChange={handleAccordionChange(check.name)}
+              slotProps={{ transition: {timeout: 400 }}}
               sx={{ mb: 1 }}
             >
               <AccordionSummary
