@@ -6,7 +6,9 @@ const program = new Command();
 
 program
   .name('appinspect-reporter')
-  .description('Transform Splunk AppInspect CLI JSON output into interactive HTML reports')
+  .description(
+    'Transform Splunk AppInspect CLI JSON output into interactive HTML reports',
+  )
   .version('1.0.0');
 
 // Add commands

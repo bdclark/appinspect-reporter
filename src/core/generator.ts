@@ -5,25 +5,27 @@ import { processAppInspectData } from './processor.js';
 import type { AppInspectRoot, ProcessedReport } from '../schemas/appinspect.js';
 
 export async function generateReport(
-  data: AppInspectRoot, 
-  outputPath: string, 
-  customTitle?: string
+  data: AppInspectRoot,
+  outputPath: string,
+  customTitle?: string,
 ): Promise<void> {
   // Process the data
   const processedData = processAppInspectData(data);
-  
+
   // Create output directory
   await mkdir(outputPath, { recursive: true });
-  
+
   // Generate self-contained HTML file with embedded scripts and data
   await generateSelfContainedHTML(processedData, outputPath, customTitle);
-  
+
   // Generate README
   const readmeContent = generateReadme(processedData);
   await writeFile(join(outputPath, 'README.md'), readmeContent);
 }
 
-export async function generateTempReport(data: AppInspectRoot): Promise<string> {
+export async function generateTempReport(
+  data: AppInspectRoot,
+): Promise<string> {
   const tempDir = join(process.cwd(), '.tmp', `appinspect-${Date.now()}`);
   await generateReport(data, tempDir);
   return tempDir;
@@ -34,50 +36,50 @@ function generateDataFile(data: ProcessedReport): string {
 }
 
 async function generateSelfContainedHTML(
-  data: ProcessedReport, 
-  outputPath: string, 
-  customTitle?: string
+  data: ProcessedReport,
+  outputPath: string,
+  customTitle?: string,
 ): Promise<void> {
   // Find the project root and built assets
   const projectRoot = process.cwd();
   const buildDir = join(projectRoot, 'dist/web');
-  
+
   if (!existsSync(buildDir)) {
     throw new Error(
-      'Built web assets not found. Please run "npm run build:web" first to build the React app.'
+      'Built web assets not found. Please run "npm run build:web" first to build the React app.',
     );
   }
-  
+
   // Read the built HTML file (already self-contained thanks to vite-plugin-singlefile)
   const htmlPath = join(buildDir, 'index.html');
   const { readFile } = await import('fs/promises');
   let htmlContent = await readFile(htmlPath, 'utf-8');
-  
+
   // Embed the AppInspect data
   htmlContent = embedAppInspectData(htmlContent, data);
-  
+
   // Update title if provided
   if (customTitle) {
     htmlContent = htmlContent.replace(
       /<title>.*?<\/title>/i,
-      `<title>${customTitle}</title>`
+      `<title>${customTitle}</title>`,
     );
   }
-  
+
   // Write the final self-contained HTML file
   await writeFile(join(outputPath, 'index.html'), htmlContent);
 }
 
-function embedAppInspectData(htmlContent: string, data: ProcessedReport): string {
+function embedAppInspectData(
+  htmlContent: string,
+  data: ProcessedReport,
+): string {
   const dataScript = `<script>
 ${generateDataFile(data)}
 </script>`;
-  
+
   // Insert the data script before the closing head tag
-  return htmlContent.replace(
-    /<\/head>/i,
-    `${dataScript}\n  </head>`
-  );
+  return htmlContent.replace(/<\/head>/i, `${dataScript}\n  </head>`);
 }
 
 function generateReadme(data: ProcessedReport): string {

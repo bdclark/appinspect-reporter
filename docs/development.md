@@ -35,7 +35,7 @@ The project uses a dual build system:
 - Compiles to `dist/cli/`
 - Includes core logic and schemas
 
-### Web Build  
+### Web Build
 
 - Uses `vite.config.ts`
 - Compiles to `dist/web/`
@@ -60,7 +60,7 @@ The project uses a dual build system:
    ```bash
    # Generate report
    node bin/cli.js generate test/fixtures/sample-report.json
-   
+
    # Serve report locally
    node bin/cli.js serve test/fixtures/sample-report.json
    ```

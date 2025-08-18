@@ -1,7 +1,14 @@
 import { z } from 'zod';
 
 // Result status enum
-export const ResultStatus = z.enum(['success', 'failure', 'warning', 'not_applicable', 'manual_check', 'error']);
+export const ResultStatus = z.enum([
+  'success',
+  'failure',
+  'warning',
+  'not_applicable',
+  'manual_check',
+  'error',
+]);
 export type ResultStatus = z.infer<typeof ResultStatus>;
 
 // Message schema

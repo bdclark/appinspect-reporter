@@ -108,7 +108,7 @@ stage('AppInspect Report') {
   run: |
     splunk-appinspect inspect app.tar.gz --output-file appinspect.json
     npx appinspect-reporter generate appinspect.json --output-dir reports
-    
+
 - name: Upload Report Artifact
   uses: actions/upload-artifact@v3
   with:

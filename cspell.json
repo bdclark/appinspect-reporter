@@ -45,15 +45,7 @@
     "final-test/**"
   ],
   "overrides": [],
-  "dictionaries": [
-    "typescript",
-    "node",
-    "npm",
-    "html",
-    "css",
-    "bash",
-    "en_US"
-  ],
+  "dictionaries": ["typescript", "node", "npm", "html", "css", "bash", "en_US"],
   "allowCompoundWords": true,
   "caseSensitive": false
 }

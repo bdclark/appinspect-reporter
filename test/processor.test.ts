@@ -16,10 +16,10 @@ describe('Data Processing', () => {
         metrics: {
           start_time: '2025-08-05T10:00:00.000000',
           end_time: '2025-08-05T10:01:00.000000',
-          execution_time: 60.0
+          execution_time: 60.0,
         },
         run_parameters: {
-          mode: 'test'
+          mode: 'test',
         },
         groups: [
           {
@@ -31,7 +31,7 @@ describe('Data Processing', () => {
                 description: 'Test Check',
                 result: 'success',
                 tags: ['test', 'validation'],
-                messages: []
+                messages: [],
               },
               {
                 name: 'failing_check',
@@ -46,12 +46,12 @@ describe('Data Processing', () => {
                     filename: 'test.conf',
                     line: 10,
                     message_filename: 'test.conf',
-                    message_line: 10
-                  }
-                ]
-              }
-            ]
-          }
+                    message_line: 10,
+                  },
+                ],
+              },
+            ],
+          },
         ],
         summary: {
           success: 1,
@@ -60,9 +60,9 @@ describe('Data Processing', () => {
           not_applicable: 0,
           manual_check: 0,
           error: 0,
-          skipped: 0
-        }
-      }
+          skipped: 0,
+        },
+      },
     ],
     summary: {
       success: 1,
@@ -71,13 +71,13 @@ describe('Data Processing', () => {
       not_applicable: 0,
       manual_check: 0,
       error: 0,
-      skipped: 0
+      skipped: 0,
     },
     metrics: {
       start_time: '2025-08-05T10:00:00.000000',
       end_time: '2025-08-05T10:01:00.000000',
-      execution_time: 60.0
-    }
+      execution_time: 60.0,
+    },
   };
 
   it('should process AppInspect data correctly', () => {
@@ -136,7 +136,7 @@ describe('Data Processing', () => {
 
   it('should handle missing reports', () => {
     const emptyData: AppInspectRoot = {
-      reports: []
+      reports: [],
     };
 
     expect(() => {
