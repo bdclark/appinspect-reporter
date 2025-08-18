@@ -27,7 +27,8 @@ export default [
       ...pluginReact.configs.flat.recommended.rules,
       ...prettierConfig.rules,
       "no-unused-vars": "warn",
-      "@typescript-eslint/no-explicit-any": "warn"
+      "@typescript-eslint/no-explicit-any": "warn",
+      "react/react-in-jsx-scope": "off"
     },
 
     settings: {

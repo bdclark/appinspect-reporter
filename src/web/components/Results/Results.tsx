@@ -67,6 +67,11 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
     }
   }
 
+  const getAlertSeverity = (result: string): 'error' | 'warning' | 'info' | 'success' => {
+    const color = getResultColor(result)
+    return color === 'default' ? 'info' : color
+  }
+
   if (filteredChecks.length === 0) {
     return (
       <Card>
@@ -119,7 +124,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                 }}>
                   <Chip 
                     label={check.result.replace('_', ' ').toUpperCase()} 
-                    color={getResultColor(check.result) as any}
+                    color={getResultColor(check.result)}
                     size="small"
                     sx={{ flexShrink: 0 }}
                   />
@@ -207,7 +212,7 @@ const Results: React.FC<ResultsProps> = ({ data, filters }) => {
                       {check.messages.map((message, msgIndex) => (
                         <Alert 
                           key={msgIndex} 
-                          severity={message.result === 'not_applicable' ? 'info' : getResultColor(message.result) as any}
+                          severity={getAlertSeverity(message.result)}
                           sx={{ mb: 1 }}
                         >
                           {message.result.toUpperCase()}: {message.message}

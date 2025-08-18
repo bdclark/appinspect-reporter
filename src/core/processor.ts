@@ -1,4 +1,4 @@
-import type { AppInspectRoot, ProcessedReport, FilterOptions, Group, Check, ProcessedCheck } from '../schemas/appinspect.js';
+import type { AppInspectRoot, ProcessedReport, FilterOptions, Group, Check, ProcessedCheck, SourceGroup, AppInspectReport, ResultStatus, Summary } from '../schemas/appinspect.js';
 
 export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
   // Get the first report from the reports array
@@ -9,7 +9,7 @@ export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
   }
   
   // Extract groups and checks
-  const [groups, checks] = extractAllChecks(report.groups || []);
+  const [groups, checks] = extractAllChecks(report.groups);
 
   // Extract filter options from the data
   const filters = extractFilterOptions(report);
@@ -54,12 +54,12 @@ export function processAppInspectData(data: AppInspectRoot): ProcessedReport {
 }
 
 
-function extractAllChecks(sourceGroups: any[]): [Group[], ProcessedCheck[]] {
+function extractAllChecks(sourceGroups: SourceGroup[]): [Group[], ProcessedCheck[]] {
   const allGroups: Group[] = [];
   const allChecks: ProcessedCheck[] = [];
 
   sourceGroups.forEach(group => {
-    // // extract name and description for each group
+    // extract name and description for each group
     allGroups.push({
       name: group.name,
       description: group.description || '',
@@ -79,39 +79,40 @@ function extractAllChecks(sourceGroups: any[]): [Group[], ProcessedCheck[]] {
   return [ allGroups, allChecks ];
 }
 
-function extractFilterOptions(report: any): FilterOptions {
+function extractFilterOptions(report: AppInspectReport): FilterOptions {
   const resultTypes = new Set<string>();
   const tags = new Set<string>();
   const groups = new Set<string>();
 
   // Extract from groups and their checks
-  report.groups?.forEach((group: any) => {
+  report.groups?.forEach((group: SourceGroup) => {
     groups.add(group.name);
-    group.checks?.forEach((check: any) => {
+    group.checks?.forEach((check: Check) => {
       resultTypes.add(check.result);
       check.tags?.forEach((tag: string) => tags.add(tag));
     });
   });
 
   return {
-    resultTypes: Array.from(resultTypes) as any[],
+    resultTypes: Array.from(resultTypes) as ResultStatus[],
     tags: Array.from(tags).sort(),
     groups: Array.from(groups).sort()
   };
 }
 
-function isEmptySummary(summary: any): boolean {
+function isEmptySummary(summary: Summary): boolean {
   return Object.values(summary).every(value => value === 0);
 }
 
-function calculateSummaryFromChecks(checks: any[]): any {
+function calculateSummaryFromChecks(checks: ProcessedCheck[]): Summary {
   const summary = {
     success: 0,
     failure: 0,
     warning: 0,
     not_applicable: 0,
     manual_check: 0,
-    error: 0
+    error: 0,
+    skipped: 0
   };
 
   checks.forEach(check => {

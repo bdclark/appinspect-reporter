@@ -85,6 +85,16 @@ export const MetricsSchema = z.object({
 
 export type Metrics = z.infer<typeof MetricsSchema>;
 
+// Run Parameters schema
+export const RunParametersSchema = z.object({
+  included_tags: z.string().array(),
+  excluded_tags: z.string().array(),
+  checks: z.string().array(),
+  appinspect_version: z.string(),
+});
+
+export type RunParameters = z.infer<typeof RunParametersSchema>;
+
 // Individual report schema (within reports array)
 export const AppInspectReportSchema = z.object({
   app_author: z.string().optional(),
@@ -94,7 +104,7 @@ export const AppInspectReportSchema = z.object({
   app_version: z.string().optional(),
   app_package_id: z.string().optional(),
   metrics: MetricsSchema.optional(),
-  run_parameters: z.record(z.any()).optional(),
+  run_parameters: RunParametersSchema.optional(),
   groups: z.array(SourceGroupSchema).default([]),
   summary: SummarySchema.optional(),
 });
@@ -136,7 +146,7 @@ export interface ProcessedReport {
     startTime?: string;
     endTime?: string;
     executionTime?: number;
-    runParameters?: Record<string, any>;
+    runParameters?: RunParameters;
     requestId?: string | null;
   };
 }

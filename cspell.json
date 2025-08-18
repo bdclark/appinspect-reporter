@@ -15,7 +15,8 @@
     "eslint",
     "eslintconfig",
     "tsconfig",
-    "prettier"
+    "prettier",
+    "tsparser"
   ],
   "ignoreWords": [
     "devdependencies",

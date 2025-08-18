@@ -1,12 +1,8 @@
-import { mkdir, writeFile, copyFile } from 'fs/promises';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { mkdir, writeFile } from 'fs/promises';
+import { join } from 'path';
 import { existsSync } from 'fs';
 import { processAppInspectData } from './processor.js';
 import type { AppInspectRoot, ProcessedReport } from '../schemas/appinspect.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 export async function generateReport(
   data: AppInspectRoot, 

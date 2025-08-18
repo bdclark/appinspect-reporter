@@ -26,8 +26,6 @@ interface FiltersProps {
   onFiltersChange: (filters: FilterState) => void
 }
 
-
-
 const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => {
   const [expanded, setExpanded] = React.useState(false);
 
@@ -105,7 +103,7 @@ const Filters: React.FC<FiltersProps> = ({ data, filters, onFiltersChange }) => 
                   <Checkbox
                     checked={filters.resultTypes.includes(resultType)}
                     onChange={() => handleResultTypeChange(resultType)}
-                    color={getStatusColor(resultType) as any}
+                    color={getStatusColor(resultType)}
                     disabled={count === 0}
                   />
                 }

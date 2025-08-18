@@ -108,13 +108,17 @@ const mockData: ProcessedReport = {
     endTime: "2025-08-04T15:07:22.048337",
     executionTime: 99.60743,
     runParameters: {
-      includedTags: [],
-      excludedTags: [],
+      included_tags: [],
+      excluded_tags: [],
       checks: [],
       appinspect_version: "4.0.0",
     },
     requestId: null
   }
+}
+
+interface AppInspectWindow extends Window {
+  APPINSPECT_DATA?: ProcessedReport
 }
 
 interface FilterState {
@@ -134,7 +138,7 @@ function App() {
   useEffect(() => {
     // In production, this would load from window.APPINSPECT_DATA
     // For now, use mock data
-    const appInspectData = (window as any).APPINSPECT_DATA || mockData
+    const appInspectData = (window as AppInspectWindow).APPINSPECT_DATA ?? mockData
     setData(appInspectData)
   }, [])
 

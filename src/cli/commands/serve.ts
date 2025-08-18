@@ -4,6 +4,8 @@ import { resolve } from 'path';
 import { createServer } from 'http';
 import { readFile } from 'fs/promises';
 import { join, extname } from 'path';
+import { exec } from 'child_process';
+import { Socket } from 'net';
 
 export const serveCommand = new Command('serve')
   .description('Serve a generated HTML report locally')
@@ -32,12 +34,9 @@ export const serveCommand = new Command('serve')
       // Start simple HTTP server
       const port = parseInt(options.port, 10);
       
-      // Track connections for clean shutdown
-      const connections = new Set<any>();
-      
       const server = createServer(async (req, res) => {
         try {
-          let filePath = req.url === '/' ? '/index.html' : req.url;
+          const filePath = req.url === '/' ? '/index.html' : req.url;
           const fullPath = join(reportPath, filePath!);
           
           // Simple MIME type detection
@@ -75,8 +74,11 @@ export const serveCommand = new Command('serve')
         }
       });
 
+      // Track connections for clean shutdown
+      const connections = new Set<Socket>();
+
       // Track all connections
-      server.on('connection', (socket) => {
+      server.on('connection', (socket: Socket) => {
         connections.add(socket);
         socket.on('close', () => {
           connections.delete(socket);
@@ -92,7 +94,6 @@ export const serveCommand = new Command('serve')
         if (options.open) {
           // Try to open browser (optional dependency)
           try {
-            const { exec } = require('child_process');
             const command = process.platform === 'darwin' ? 'open' : 
                           process.platform === 'win32' ? 'start' : 'xdg-open';
             exec(`${command} ${url}`);
