@@ -14,14 +14,16 @@
     "build:web": "vite build",
     "preview": "vite preview",
     "test": "vitest",
+    "test:ci": "vitest run",
     "test:watch": "vitest --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm run test && npm run build"
+    "prepare": "husky",
+    "prepublishOnly": "npm run test && npm run build",
+    "release": "release-it"
   },
   "keywords": [
     "splunk",
@@ -51,6 +53,8 @@
     "zod": "^3.22.2"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "@eslint/js": "^9.33.0",
@@ -66,9 +70,11 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.37.5",
+    "husky": "^9.1.7",
     "prettier": "^3.6.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "release-it": "^19.0.4",
     "typescript": "^5.1.6",
     "typescript-eslint": "^8.39.1",
     "vite": "^4.4.9",
