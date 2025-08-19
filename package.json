@@ -1,6 +1,6 @@
 {
   "name": "appinspect-reporter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A JavaScript utility tool that transforms Splunk AppInspect CLI JSON output into interactive, filterable HTML reports",
   "main": "dist/cli/index.js",
   "bin": {
