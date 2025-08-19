@@ -16,7 +16,7 @@
       "run_parameters": {
         "included_tags": ["cloud", "packaging"],
         "excluded_tags": ["deprecated"],
-        "mode": "precert",
+        "checks": [],
         "appinspect_version": "4.0.0"
       },
       "groups": [
