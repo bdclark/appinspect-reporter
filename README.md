@@ -1,5 +1,7 @@
 # AppInspect Reporter
 
+[![npm version](https://badge.fury.io/js/appinspect-reporter.svg)](https://badge.fury.io/js/appinspect-reporter)
+
 A JavaScript utility tool that transforms Splunk AppInspect CLI JSON output into interactive, filterable HTML reports for technical teams to analyze app compliance issues efficiently.
 
 ## Features
@@ -10,6 +12,10 @@ A JavaScript utility tool that transforms Splunk AppInspect CLI JSON output into
 - 📱 **Responsive Design**: Works on desktop and mobile devices
 - 🏗️ **CI/CD Ready**: Jenkins HTML Publisher plugin compatible
 - ⚡ **Performance**: Handles large reports (25,000+ lines) efficiently
+
+## Requirements
+
+- Node.js 16 or higher
 
 ## Installation
 
@@ -118,40 +124,7 @@ stage('AppInspect Report') {
 
 ## Development
 
-### Prerequisites
-
-- Node.js 16+
-- npm or yarn
-
-### Setup
-
-```bash
-# Clone repository
-git clone https://github.com/ashleylclark/appinspect-reporter.git
-cd appinspect-reporter
-
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
-
-# Run tests
-npm test
-
-# Start development server
-npm run dev
-```
-
-### Project Structure
-
-```text
-src/
-├── cli/           # CLI commands and utilities
-├── core/          # Core business logic (parsing, processing)
-├── schemas/       # TypeScript schemas and validation
-└── web/           # React frontend components
-```
+For detailed development instructions, see [docs/development.md](docs/development.md).
 
 ## License
 

@@ -43,19 +43,23 @@ The project uses a dual build system:
 
 ## Development Setup
 
-1. Install dependencies:
+**Install dependencies:**
 
    ```bash
    npm install
    ```
 
-2. Build the project:
+**Build the project:**
 
    ```bash
    npm run build
    ```
 
-3. Test CLI commands:
+**Test CLI commands:**
+
+You have two options, local or linked (global-style).
+
+*Local (direct):*
 
    ```bash
    # Generate report
@@ -65,7 +69,20 @@ The project uses a dual build system:
    node bin/cli.js serve test/fixtures/sample-report.json
    ```
 
-4. Develop React frontend:
+*Linked (global):*
+
+   ```bash
+   # Link the package locally so it behaves like a global install
+   npm link
+
+   # Generate report
+   appinspect-reporter generate test/fixtures/sample-report.json
+
+   # Serve report locally
+   appinspect-reporter serve test/fixtures/sample-report.json
+   ```
+
+**Develop React frontend:**
 
    ```bash
    npm run dev
@@ -112,10 +129,17 @@ npm run lint
 
 ## Publishing
 
+### Automated Release
+
+```bash
+npm run release
+```
+
+### Manual Release
+
 1. Update version in `package.json`
-2. Update `CHANGELOG.md`
-3. Run tests: `npm test`
-4. Build: `npm run build`
-5. Publish: `npm publish`
+2. Run tests: `npm test`
+3. Build: `npm run build`
+4. Publish: `npm publish`
 
 The binary will be available as `appinspect-reporter` globally.
