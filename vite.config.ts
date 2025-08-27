@@ -21,7 +21,6 @@ export default defineConfig({
   },
   build: {
     outDir: resolve(__dirname, 'dist/web'),
-    // vite-plugin-singlefile will handle inlining, so we can simplify the config
     sourcemap: false,
   },
   server: {

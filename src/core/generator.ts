@@ -1,8 +1,9 @@
 import { mkdir, writeFile } from 'fs/promises';
-import { join } from 'path';
+import { dirname, join } from 'path';
 import { existsSync } from 'fs';
 import { processAppInspectData } from './processor.js';
 import type { AppInspectRoot, ProcessedReport } from '../schemas/appinspect.js';
+import { fileURLToPath } from 'url';
 
 export async function generateReport(
   data: AppInspectRoot,
@@ -40,9 +41,10 @@ async function generateSelfContainedHTML(
   outputPath: string,
   customTitle?: string,
 ): Promise<void> {
-  // Find the project root and built assets
-  const projectRoot = process.cwd();
-  const buildDir = join(projectRoot, 'dist/web');
+  // Find the package directory
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = dirname(__filename);
+  const buildDir = join(__dirname, '..', '..', 'web');
 
   if (!existsSync(buildDir)) {
     throw new Error(
