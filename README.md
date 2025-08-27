@@ -86,42 +86,6 @@ appinspect-reporter serve report.json --port 8080 --open
 - Color-coded result indicators
 - Message details with file locations and line numbers
 
-## Integration
-
-### Jenkins Pipeline
-
-```groovy
-stage('AppInspect Report') {
-    steps {
-        sh 'splunk-appinspect inspect app.tar.gz --output-file appinspect.json'
-        sh 'npx appinspect-reporter generate appinspect.json'
-        publishHTML([
-            allowMissing: false,
-            alwaysLinkToLastBuild: true,
-            keepAll: true,
-            reportDir: 'appinspect-report',
-            reportFiles: 'index.html',
-            reportName: 'AppInspect Report'
-        ])
-    }
-}
-```
-
-### GitHub Actions
-
-```yaml
-- name: Generate AppInspect Report
-  run: |
-    splunk-appinspect inspect app.tar.gz --output-file appinspect.json
-    npx appinspect-reporter generate appinspect.json --output-dir reports
-
-- name: Upload Report Artifact
-  uses: actions/upload-artifact@v3
-  with:
-    name: appinspect-report
-    path: reports/
-```
-
 ## Development
 
 For detailed development instructions, see [docs/development.md](docs/development.md).
