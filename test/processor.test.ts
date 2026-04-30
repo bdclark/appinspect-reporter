@@ -1,6 +1,11 @@
 import { describe, it, expect } from 'vitest';
+import { readFile } from 'fs/promises';
+import { join } from 'path';
 import { processAppInspectData } from '../src/core/processor.js';
-import type { AppInspectRoot } from '../src/schemas/appinspect.js';
+import {
+  AppInspectRootSchema,
+  type AppInspectRoot,
+} from '../src/schemas/appinspect.js';
 
 describe('Data Processing', () => {
   const mockAppInspectData: AppInspectRoot = {
@@ -57,6 +62,7 @@ describe('Data Processing', () => {
           success: 1,
           failure: 1,
           warning: 0,
+          future_failure: 0,
           not_applicable: 0,
           manual_check: 0,
           error: 0,
@@ -68,6 +74,7 @@ describe('Data Processing', () => {
       success: 1,
       failure: 1,
       warning: 0,
+      future_failure: 0,
       not_applicable: 0,
       manual_check: 0,
       error: 0,
@@ -132,6 +139,56 @@ describe('Data Processing', () => {
 
     expect(result.summary.success).toBe(1);
     expect(result.summary.failure).toBe(1);
+  });
+
+  it('should process future_failure from the AppInspect sample', async () => {
+    const samplePath = join(process.cwd(), 'appinspect-sample.json');
+    const content = await readFile(samplePath, 'utf-8');
+    const sampleData = AppInspectRootSchema.parse(JSON.parse(content));
+
+    const result = processAppInspectData(sampleData);
+
+    expect(result.summary.future_failure).toBe(2);
+    expect(result.filters.resultTypes).toContain('future_failure');
+    expect(
+      result.checks.filter((check) => check.result === 'future_failure'),
+    ).toHaveLength(2);
+  });
+
+  it('should calculate future_failure summary counts when summaries are absent', () => {
+    const dataWithoutSummary: AppInspectRoot = {
+      reports: [
+        {
+          groups: [
+            {
+              name: 'future_group',
+              checks: [
+                {
+                  name: 'future_check',
+                  result: 'future_failure',
+                  messages: [
+                    {
+                      message: 'Will become a failure later',
+                      result: 'future_failure',
+                    },
+                  ],
+                },
+                {
+                  name: 'warning_check',
+                  result: 'warning',
+                  messages: [],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    const result = processAppInspectData(dataWithoutSummary);
+
+    expect(result.summary.future_failure).toBe(1);
+    expect(result.summary.warning).toBe(1);
   });
 
   it('should handle missing reports', () => {

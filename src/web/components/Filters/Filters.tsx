@@ -36,6 +36,8 @@ const Filters = ({ data, filters, onFiltersChange }: FiltersProps) => {
         return 'error';
       case 'warning':
         return 'warning';
+      case 'future_failure':
+        return 'warning';
       case 'not_applicable':
         return 'default';
       case 'manual_check':

@@ -98,6 +98,7 @@ function generateReadme(data: ProcessedReport): string {
 - ✅ Success: ${data.summary.success}
 - ❌ Failures: ${data.summary.failure}
 - ⚠️ Warnings: ${data.summary.warning}
+- ⚠️ Future Failures: ${data.summary.future_failure}
 - ➖ Not Applicable: ${data.summary.not_applicable}
 - 🔍 Manual Check: ${data.summary.manual_check}
 - 💥 Errors: ${data.summary.error}

@@ -3,6 +3,7 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 import {
   AppInspectRootSchema,
+  CheckSchema,
   MessageSchema,
 } from '../src/schemas/appinspect.js';
 import { validateAppInspectJSON } from '../src/cli/utils/validation.js';
@@ -23,9 +24,23 @@ describe('Schema Validation', () => {
     const content = await readFile(samplePath, 'utf-8');
     const jsonData = JSON.parse(content);
 
+    const parsed = AppInspectRootSchema.parse(jsonData);
+
     expect(() => {
       AppInspectRootSchema.parse(jsonData);
     }).not.toThrow();
+    expect(parsed.reports[0].summary?.future_failure).toBe(2);
+    expect(parsed.summary?.future_failure).toBe(2);
+    expect(
+      parsed.reports[0].groups[42].checks[1].messages.filter(
+        (message) => message.result === 'future_failure',
+      ),
+    ).toHaveLength(7);
+    expect(
+      parsed.reports[0].groups[45].checks[1].messages.filter(
+        (message) => message.result === 'future_failure',
+      ),
+    ).toHaveLength(1);
   });
 
   it('should validate through the validation utility', async () => {
@@ -48,6 +63,27 @@ describe('Schema Validation', () => {
 
     expect(() => {
       MessageSchema.parse(testMessage);
+    }).not.toThrow();
+  });
+
+  it('should accept future_failure as a check and message result', () => {
+    const testCheck = {
+      name: 'future_check',
+      result: 'future_failure',
+      messages: [
+        {
+          message: 'This check will fail in a future AppInspect release',
+          result: 'future_failure',
+        },
+      ],
+    };
+
+    expect(() => {
+      CheckSchema.parse(testCheck);
+    }).not.toThrow();
+
+    expect(() => {
+      MessageSchema.parse(testCheck.messages[0]);
     }).not.toThrow();
   });
 

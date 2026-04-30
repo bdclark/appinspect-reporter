@@ -68,6 +68,8 @@ const Results = ({ data, filters }: ResultsProps) => {
         return 'error';
       case 'warning':
         return 'warning';
+      case 'future_failure':
+        return 'warning';
       case 'manual_check':
         return 'info';
       case 'not_applicable':
