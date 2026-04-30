@@ -141,18 +141,39 @@ describe('Data Processing', () => {
     expect(result.summary.failure).toBe(1);
   });
 
-  it('should process future_failure from the AppInspect sample', async () => {
-    const samplePath = join(process.cwd(), 'appinspect-sample.json');
+  it('should process all result statuses from the sample report fixture', async () => {
+    const samplePath = join(process.cwd(), 'test/fixtures/sample-report.json');
     const content = await readFile(samplePath, 'utf-8');
     const sampleData = AppInspectRootSchema.parse(JSON.parse(content));
 
     const result = processAppInspectData(sampleData);
+    const futureFailureCheck = result.checks.find(
+      (check) => check.name === 'check_commands_conf_python_required',
+    );
 
-    expect(result.summary.future_failure).toBe(2);
-    expect(result.filters.resultTypes).toContain('future_failure');
-    expect(
-      result.checks.filter((check) => check.result === 'future_failure'),
-    ).toHaveLength(2);
+    expect(result.summary).toEqual({
+      success: 1,
+      failure: 1,
+      warning: 1,
+      future_failure: 1,
+      not_applicable: 1,
+      manual_check: 1,
+      error: 1,
+      skipped: 0,
+    });
+    expect(result.filters.resultTypes).toEqual(
+      expect.arrayContaining([
+        'success',
+        'failure',
+        'warning',
+        'future_failure',
+        'not_applicable',
+        'manual_check',
+        'error',
+      ]),
+    );
+    expect(futureFailureCheck?.result).toBe('future_failure');
+    expect(futureFailureCheck?.messages[0].result).toBe('future_failure');
   });
 
   it('should calculate future_failure summary counts when summaries are absent', () => {
@@ -166,6 +187,7 @@ describe('Data Processing', () => {
                 {
                   name: 'future_check',
                   result: 'future_failure',
+                  tags: [],
                   messages: [
                     {
                       message: 'Will become a failure later',
@@ -176,6 +198,7 @@ describe('Data Processing', () => {
                 {
                   name: 'warning_check',
                   result: 'warning',
+                  tags: [],
                   messages: [],
                 },
               ],

@@ -5,19 +5,19 @@
       "app_name": "sample_app",
       "app_version": "1.0.0",
       "app_author": "Sample Developer",
-      "app_description": "A sample Splunk app for testing AppInspect Reporter",
-      "app_hash": "abcd1234efgh5678",
+      "app_description": "A sanitized Splunk app report for testing AppInspect Reporter",
+      "app_hash": "00000000000000000000000000000000",
       "app_package_id": "sample_app",
       "metrics": {
-        "start_time": "2025-08-05T10:29:15.123456",
-        "end_time": "2025-08-05T10:30:00.789012",
-        "execution_time": 45.67
+        "start_time": "2026-01-01T10:00:00.000000",
+        "end_time": "2026-01-01T10:01:00.000000",
+        "execution_time": 60.0
       },
       "run_parameters": {
         "included_tags": ["cloud", "packaging"],
         "excluded_tags": ["deprecated"],
         "checks": [],
-        "appinspect_version": "4.0.0"
+        "appinspect_version": "4.2.0"
       },
       "groups": [
         {
@@ -41,10 +41,70 @@
                   "code": "APP-0001",
                   "message": "Version format should follow semantic versioning (x.y.z)",
                   "result": "failure",
-                  "filename": "app.conf",
+                  "filename": "default/app.conf",
                   "line": 12,
-                  "message_filename": "app.conf",
+                  "message_filename": "default/app.conf",
                   "message_line": 12
+                }
+              ]
+            },
+            {
+              "name": "check_optional_dependency_folder",
+              "description": "Verify optional dependency folder layout",
+              "result": "not_applicable",
+              "tags": ["packaging", "dependencies"],
+              "messages": [
+                {
+                  "code": "PKG-0002",
+                  "message": "No optional dependency folder was found.",
+                  "result": "not_applicable",
+                  "message_filename": "None",
+                  "message_line": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "compatibility",
+          "description": "Forward compatibility checks",
+          "checks": [
+            {
+              "name": "check_commands_conf_python_required",
+              "description": "Check that commands.conf stanzas backed by a Python script define python.required.",
+              "result": "future_failure",
+              "tags": [
+                "splunk_appinspect",
+                "cloud",
+                "private_app",
+                "migration"
+              ],
+              "messages": [
+                {
+                  "code": "PY-313",
+                  "message": "Stanza [sample_command] does not define python.required. Set python.required to a supported Python version before this becomes a failure.",
+                  "result": "future_failure",
+                  "filename": "check_messages.py",
+                  "line": 92,
+                  "message_filename": "default/commands.conf",
+                  "message_line": 1
+                }
+              ]
+            },
+            {
+              "name": "check_deprecated_configuration",
+              "description": "Check for deprecated configuration settings",
+              "result": "warning",
+              "tags": ["compatibility", "deprecated"],
+              "messages": [
+                {
+                  "code": "WARN-0001",
+                  "message": "A deprecated setting was found in sample configuration.",
+                  "result": "warning",
+                  "filename": "default/props.conf",
+                  "line": 25,
+                  "message_filename": "default/props.conf",
+                  "message_line": 25
                 }
               ]
             }
@@ -55,23 +115,6 @@
           "description": "Security compliance checks",
           "checks": [
             {
-              "name": "check_ssl_configuration",
-              "description": "Verify SSL/TLS configuration",
-              "result": "warning",
-              "tags": ["security", "ssl"],
-              "messages": [
-                {
-                  "code": "SEC-0003",
-                  "message": "Consider enabling SSL verification for external connections",
-                  "result": "warning",
-                  "filename": "default/props.conf",
-                  "line": 25,
-                  "message_filename": "default/props.conf",
-                  "message_line": 25
-                }
-              ]
-            },
-            {
               "name": "check_input_validation",
               "description": "Validate user input handling",
               "result": "manual_check",
@@ -79,10 +122,27 @@
               "messages": [
                 {
                   "code": "SEC-0010",
-                  "message": "Manual review required for custom input validation logic",
+                  "message": "Manual review is required for custom input validation logic.",
                   "result": "manual_check",
                   "message_filename": "None",
                   "message_line": null
+                }
+              ]
+            },
+            {
+              "name": "check_runtime_error",
+              "description": "Record an AppInspect execution error",
+              "result": "error",
+              "tags": ["security", "runtime"],
+              "messages": [
+                {
+                  "code": "ERR-0001",
+                  "message": "A sample AppInspect check could not complete.",
+                  "result": "error",
+                  "filename": "check_sample.py",
+                  "line": 10,
+                  "message_filename": "default/sample.conf",
+                  "message_line": "None"
                 }
               ]
             }
@@ -93,9 +153,10 @@
         "success": 1,
         "failure": 1,
         "warning": 1,
-        "not_applicable": 0,
+        "future_failure": 1,
+        "not_applicable": 1,
         "manual_check": 1,
-        "error": 0,
+        "error": 1,
         "skipped": 0
       }
     }
@@ -104,14 +165,15 @@
     "success": 1,
     "failure": 1,
     "warning": 1,
-    "not_applicable": 0,
+    "future_failure": 1,
+    "not_applicable": 1,
     "manual_check": 1,
-    "error": 0,
+    "error": 1,
     "skipped": 0
   },
   "metrics": {
-    "start_time": "2025-08-05T10:29:15.123456",
-    "end_time": "2025-08-05T10:30:00.789012",
-    "execution_time": 45.67
+    "start_time": "2026-01-01T10:00:00.000000",
+    "end_time": "2026-01-01T10:01:00.000000",
+    "execution_time": 60.0
   }
 }

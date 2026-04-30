@@ -19,28 +19,35 @@ describe('Schema Validation', () => {
     }).not.toThrow();
   });
 
-  it('should validate AppInspect sample JSON', async () => {
-    const samplePath = join(process.cwd(), 'appinspect-sample.json');
+  it('should validate the sample report fixture result statuses', async () => {
+    const samplePath = join(process.cwd(), 'test/fixtures/sample-report.json');
     const content = await readFile(samplePath, 'utf-8');
     const jsonData = JSON.parse(content);
 
     const parsed = AppInspectRootSchema.parse(jsonData);
+    const checks = parsed.reports[0].groups.flatMap((group) => group.checks);
+    const resultTypes = checks.map((check) => check.result);
+    const futureFailureCheck = checks.find(
+      (check) => check.name === 'check_commands_conf_python_required',
+    );
 
     expect(() => {
       AppInspectRootSchema.parse(jsonData);
     }).not.toThrow();
-    expect(parsed.reports[0].summary?.future_failure).toBe(2);
-    expect(parsed.summary?.future_failure).toBe(2);
-    expect(
-      parsed.reports[0].groups[42].checks[1].messages.filter(
-        (message) => message.result === 'future_failure',
-      ),
-    ).toHaveLength(7);
-    expect(
-      parsed.reports[0].groups[45].checks[1].messages.filter(
-        (message) => message.result === 'future_failure',
-      ),
-    ).toHaveLength(1);
+    expect(resultTypes).toEqual(
+      expect.arrayContaining([
+        'success',
+        'failure',
+        'warning',
+        'future_failure',
+        'not_applicable',
+        'manual_check',
+        'error',
+      ]),
+    );
+    expect(parsed.reports[0].summary?.future_failure).toBe(1);
+    expect(parsed.summary?.future_failure).toBe(1);
+    expect(futureFailureCheck?.messages[0].result).toBe('future_failure');
   });
 
   it('should validate through the validation utility', async () => {
